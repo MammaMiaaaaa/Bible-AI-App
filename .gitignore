@@ -6,6 +6,8 @@
 *.swp
 .buildlog/
 .history
+google-services.json
+GoogleService-Info.plist
 
 
 

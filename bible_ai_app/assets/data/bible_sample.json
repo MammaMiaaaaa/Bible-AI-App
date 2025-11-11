@@ -1,0 +1,46 @@
+{
+  "books": [
+    {"id": 1, "code": "GEN", "name": "Kejadian", "chapters": 50},
+    {"id": 19, "code": "PSA", "name": "Mazmur", "chapters": 150},
+    {"id": 40, "code": "MAT", "name": "Matius", "chapters": 28}
+  ],
+  "verses": [
+    {
+      "bookId": 1,
+      "chapter": 1,
+      "verse": 1,
+      "text": "Pada mulanya Allah menciptakan langit dan bumi."
+    },
+    {
+      "bookId": 1,
+      "chapter": 1,
+      "verse": 2,
+      "text": "Bumi belum berbentuk dan kosong; gelap gulita menutupi samudera raya, dan Roh Allah melayang-layang di atas permukaan air."
+    },
+    {
+      "bookId": 19,
+      "chapter": 23,
+      "verse": 1,
+      "text": "TUHAN adalah gembalaku, takkan kekurangan aku."
+    },
+    {
+      "bookId": 19,
+      "chapter": 23,
+      "verse": 2,
+      "text": "Ia membaringkan aku di padang yang berumput hijau, Ia membimbing aku ke air yang tenang;"
+    },
+    {
+      "bookId": 40,
+      "chapter": 5,
+      "verse": 9,
+      "text": "Berbahagialah orang yang membawa damai, karena mereka akan disebut anak-anak Allah."
+    },
+    {
+      "bookId": 40,
+      "chapter": 6,
+      "verse": 33,
+      "text": "Tetapi carilah dahulu Kerajaan Allah dan kebenarannya, maka semuanya itu akan ditambahkan kepadamu."
+    }
+  ]
+}
+
