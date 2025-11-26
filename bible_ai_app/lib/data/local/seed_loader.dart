@@ -23,8 +23,15 @@ class SeedLoader {
 
   Future<void> ensureSeeded() async {
     final current = prefs.getString(_seedPreferenceKey);
+    // If version matches, also verify data exists; reseed if empty.
     if (current == _seedVersion) {
-      return;
+      final booksRow = await database.customSelect('SELECT COUNT(*) AS c FROM books').getSingle();
+      final versesRow = await database.customSelect('SELECT COUNT(*) AS c FROM verses').getSingle();
+      final booksCount = (booksRow.data['c'] as int?) ?? 0;
+      final versesCount = (versesRow.data['c'] as int?) ?? 0;
+      if (booksCount > 0 && versesCount > 0) {
+        return;
+      }
     }
     // Use CSV dataset. If it fails to load, surface the error instead of silently
     // falling back so we don't appear partially seeded.
@@ -78,7 +85,9 @@ class SeedLoader {
 
   Future<void> _seedFromCsv() async {
     final csvRaw = await bundle.loadString('assets/data/tb.csv');
-    final rows = const CsvToListConverter(eol: '\r\n', shouldParseNumbers: false).convert(csvRaw);
+    // Normalize line endings to be robust across platforms (web often uses \n)
+    final normalized = csvRaw.replaceAll('\r\n', '\n');
+    final rows = const CsvToListConverter(eol: '\n', shouldParseNumbers: false).convert(normalized);
     if (rows.isEmpty) return;
 
     // header mapping

@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../services/auth_service.dart';
 import '../../services/notification_service.dart';
-import '../local/bible_database.dart';
 import '../local/database_providers.dart';
 import 'devotional_repository.dart';
 import 'reading_plan_repository.dart';

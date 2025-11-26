@@ -25,7 +25,15 @@ class ReaderScreen extends ConsumerWidget {
             child: AsyncValueWidget<List<Book>>(
               value: books,
               builder: (data) {
-                final current = data.firstWhere((book) => book.id == selection.bookId, orElse: () => data.first);
+                if (data.isEmpty) {
+                  return const Text('No books available.');
+                }
+                final current = data.firstWhere(
+                  (book) => book.id == selection.bookId,
+                  orElse: () => data.first,
+                );
+                final int maxChapters = current.chapters > 0 ? current.chapters : 1;
+                final int selectedChapter = selection.chapter.clamp(1, maxChapters);
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -33,7 +41,7 @@ class ReaderScreen extends ConsumerWidget {
                       children: [
                         Expanded(
                           child: DropdownButtonFormField<int>(
-                            value: current.id,
+                            initialValue: current.id,
                             decoration: const InputDecoration(labelText: 'Book'),
                             items: [
                               for (final book in data)
@@ -53,10 +61,10 @@ class ReaderScreen extends ConsumerWidget {
                         SizedBox(
                           width: 100,
                           child: DropdownButtonFormField<int>(
-                            value: selection.chapter,
+                            initialValue: selectedChapter,
                             decoration: const InputDecoration(labelText: 'Chapter'),
                             items: [
-                              for (int i = 1; i <= current.chapters; i++)
+                              for (int i = 1; i <= maxChapters; i++)
                                 DropdownMenuItem(
                                   value: i,
                                   child: Text(i.toString()),

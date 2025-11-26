@@ -59,7 +59,7 @@ BibleDatabase constructBibleDatabase() {
   daos: [BibleDao, ReadingPlanDao],
 )
 class BibleDatabase extends _$BibleDatabase {
-  BibleDatabase(QueryExecutor executor, {required this.supportsFts}) : super(executor);
+  BibleDatabase(super.executor, {required this.supportsFts});
 
   final bool supportsFts;
 
@@ -113,7 +113,7 @@ class BibleDatabase extends _$BibleDatabase {
 
 @DriftAccessor(tables: [Books, Verses, Bookmarks])
 class BibleDao extends DatabaseAccessor<BibleDatabase> with _$BibleDaoMixin {
-  BibleDao(BibleDatabase db) : super(db);
+  BibleDao(super.db);
 
   Future<List<Book>> getBooks() => select(books).get();
 
@@ -211,7 +211,7 @@ class BibleDao extends DatabaseAccessor<BibleDatabase> with _$BibleDaoMixin {
 
 @DriftAccessor(tables: [ReadingPlanCache])
 class ReadingPlanDao extends DatabaseAccessor<BibleDatabase> with _$ReadingPlanDaoMixin {
-  ReadingPlanDao(BibleDatabase db) : super(db);
+  ReadingPlanDao(super.db);
 
   Future<void> upsertDay(ReadingPlanCacheCompanion companion) => into(readingPlanCache).insertOnConflictUpdate(companion);
 

@@ -32,7 +32,8 @@ class DevotionalRepository {
     required String verseRef,
     required String verseText,
   }) async {
-    await _functions.httpsCallable('generateDailyDevotional').call({
+    // Match callable name defined in Cloud Functions (functions/src/index.ts: regenerateDevotional)
+    await _functions.httpsCallable('regenerateDevotional').call({
       'verseRef': verseRef,
       'verseText': verseText,
     });

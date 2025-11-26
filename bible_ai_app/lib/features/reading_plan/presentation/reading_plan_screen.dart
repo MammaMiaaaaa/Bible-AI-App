@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/widgets/async_value_widget.dart';
-import '../../../data/repositories/reading_plan_repository.dart';
 import '../../../data/repositories/repository_providers.dart';
 import '../../../models/reading_plan.dart';
 import '../application/reading_plan_providers.dart';

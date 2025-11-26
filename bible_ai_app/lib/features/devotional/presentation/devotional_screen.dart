@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/widgets/async_value_widget.dart';
 import '../../../data/repositories/repository_providers.dart';
 import '../../../models/devotional.dart';
-import '../../../services/notification_service.dart';
 import '../application/devotional_providers.dart';
 
 class DevotionalScreen extends HookConsumerWidget {

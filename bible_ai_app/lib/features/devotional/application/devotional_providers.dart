@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../data/repositories/devotional_repository.dart';
 import '../../../data/repositories/repository_providers.dart';
 import '../../../models/devotional.dart';
 

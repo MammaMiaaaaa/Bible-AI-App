@@ -22,6 +22,8 @@ export const generateDailyDevotional = onSchedule(
     timeZone: 'Asia/Jakarta',
     memory: '512MiB',
     maxInstances: 1,
+    // Load secret at runtime so process.env.GEMINI_API_KEY is available
+    secrets: ['GEMINI_API_KEY'],
   },
   async () => {
     const verse = await resolveVerseOfTheDay();
@@ -33,6 +35,8 @@ export const regenerateDevotional = onCall(
   {
     cors: true,
     maxInstances: 5,
+    // Ensure callable also has access to the secret
+    secrets: ['GEMINI_API_KEY'],
   },
   async (request) => {
     const verseRef = request.data?.verseRef as string | undefined;
@@ -85,4 +89,3 @@ async function generateAndPersistDevotional(payload: DevotionalPayload) {
 function docIdForDate(date: Date): string {
   return date.toISOString().split('T')[0]!;
 }
-

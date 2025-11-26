@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers/app_providers.dart';
-import '../../../data/repositories/reading_plan_repository.dart';
 import '../../../data/repositories/repository_providers.dart';
 import '../../../models/reading_plan.dart';
 
